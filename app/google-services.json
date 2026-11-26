@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "855757584727",
+    "project_id": "volunteerlink-11be9",
+    "storage_bucket": "volunteerlink-11be9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:855757584727:android:08c4048fa773ab4c7be612",
+        "android_client_info": {
+          "package_name": "com.example.volunteerlink"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAN1daXTCUUT0ImA_hcnERIBMffZVAXS8k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

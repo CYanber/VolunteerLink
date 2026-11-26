@@ -11,11 +11,11 @@ object LocalRepository {
     init {
         // Seed initial users
         val coordId = "coord_1"
-        users[coordId] = User(coordId, "Prof. Maria Santos", "coordinator@example.com", Role.COORDINATOR, "09123456789")
+        users[coordId] = User(coordId, "Maria", "Santos", "coordinator@example.com", Role.COORDINATOR, "09123456789")
         userPasswords["coordinator@example.com"] = "password123"
 
         val volId = "vol_1"
-        users[volId] = User(volId, "Juan Dela Cruz", "volunteer@example.com", Role.VOLUNTEER, "09987654321")
+        users[volId] = User(volId, "Juan", "Dela Cruz", "volunteer@example.com", Role.VOLUNTEER, "09987654321")
         userPasswords["volunteer@example.com"] = "password123"
 
         // Seed initial activities
@@ -33,7 +33,7 @@ object LocalRepository {
             acceptedCount = 1,
             status = ActivityStatus.OPEN,
             coordinatorId = coordId,
-            coordinatorName = "Prof. Maria Santos"
+            coordinatorName = "Maria Santos"
         )
 
         val actId2 = "act_2"
@@ -50,7 +50,7 @@ object LocalRepository {
             acceptedCount = 0,
             status = ActivityStatus.OPEN,
             coordinatorId = coordId,
-            coordinatorName = "Prof. Maria Santos"
+            coordinatorName = "Maria Santos"
         )
 
         // Seed initial registration
@@ -69,8 +69,8 @@ object LocalRepository {
         )
     }
 
-    fun registerUser(fullName: String, email: String, pass: String, role: Role, phone: String): Pair<User?, String?> {
-        if (fullName.isBlank() || email.isBlank() || pass.isBlank()) {
+    fun registerUser(firstName: String, lastName: String, email: String, pass: String, role: Role, phone: String): Pair<User?, String?> {
+        if (firstName.isBlank() || lastName.isBlank() || email.isBlank() || pass.isBlank()) {
             return Pair(null, "All required fields must be filled.")
         }
         if (pass.length < 6) {
@@ -80,7 +80,7 @@ object LocalRepository {
             return Pair(null, "Email is already registered.")
         }
         val uid = "user_${System.currentTimeMillis()}"
-        val user = User(uid, fullName, email.lowercase(), role, phone)
+        val user = User(uid, firstName, lastName, email.lowercase(), role, phone)
         users[uid] = user
         userPasswords[email.lowercase()] = pass
         return Pair(user, null)
